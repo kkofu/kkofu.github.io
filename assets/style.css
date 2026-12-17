@@ -69,6 +69,7 @@ footer {
 
 .landing {
   height: 100vh;
+  width: 40vw;
 }
 
 .top-bullet {
@@ -94,12 +95,17 @@ footer {
 }
 
 .links {
-  a[href*="scrapbox.io"]   { background-color: #00b42e; color: #ffffff; }
-  a[href*="kiite.jp"]      { background-color: #474747; color: #ffffff; }
+  column-count: 2;
+  a[href*="cosen.se"]      { background-color: #00b42e; color: #ffffff; }
   a[href*="github.com"]    { background-color: #2b2e30; color: #ffffff; }
   a[href*="discord.com"]   { background-color: #5562f6; color: #ffffff; }
+  a[href*="fluxer.com"]    { background-color: #4641d9; color: #ffffff; }
   a[href*="bsky.app"]      { background-color: #ffffff; color: #0886fe; }
   a[href*="nostter.app"]   { background-color: #16202a; color: #71c9f7; }
+  a[href*="keyoxide.org"]  { background-color: #6980de; color: #ffffff; }
+  a[href*="kiite.jp"]      { background-color: #474747; color: #ffffff; }
+  a[href*="vrchat.com"]    { background-color: #000000; color: #ffffff; }
+  a[href*="annict.com"]    { background-color: #f85c74; color: #ffffff; }
   a[href*="wikipedia.org"] { background-color: #101418; color: #ffffff; }
 }
 
