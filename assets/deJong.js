@@ -9,7 +9,7 @@
 
 let xl, xh, yl, yh;
 let sx, sy;
-let N = 300000;
+let N = 500000;
 let button, slider, dots, id_12, params, alert;
 let allowHoverDraw = false;
 
@@ -18,7 +18,7 @@ function setup() {
   deJongCanvas.parent('deJong');
 
   colorMode(HSB);
-  background(bg=98);
+  clear();
   strokeWeight(0.5);
   stroke(0, 0.4);
 
@@ -31,7 +31,7 @@ function setup() {
   button.mousePressed(set_slider_and_loop);
   button.parent('deJong');
   
-  slider = createSlider(10000, 1000000, 300000);
+  slider = createSlider(50000, 1000000, 500000);
   slider.position(windowWidth/35, windowHeight/17);
   slider.style('accent-color:var(--text-color)');
   slider.parent('deJong');
@@ -63,38 +63,38 @@ function draw(){
     test_set_pram();
   }
 
-  for(let i=0; i<=11000; i++){
-    if (! (t == 3) ) {
-      break
+  if (t == 3) {
+    const testBatch = 5000;
+    for (let i = 0; i < testBatch; i++) {
+      if (t != 3) {
+        break;
+      }
+      itr_eq();
+      test_disp();
+      test_res();
     }
-    itr_eq();
-    test_disp();
-    test_res();
   }
 
-  if (t == 1){
+  if (t == 1) {
     draw_set_pram();
+    t = 4; // switch to batched drawing state
+  }
 
+  if (t == 4) {
+    const batchSize = 50000;
     push();
-    translate(w*0.5, h*0.5);
-    for (let i=0; i<=N; i++) {
-      if (! (t == 1) ) {
-        break
-      }
+    translate(w * 0.5, h * 0.5);
+    for (let i = 0; i < batchSize && n <= N; i++) {
       itr_eq();
       draw_disp();
       draw_res();
     }
     pop();
 
-    push();
-    blendMode(SOFT_LIGHT);
-    fill(random(360), 70, 100);
-    stroke(0,0);
-    rect(0,0,w,h);
-    pop();
-
-    noLoop();
+    if (n > N) {
+      t = 2;
+      noLoop();
+    }
   }
 
   dots.html("N="+N);
@@ -191,7 +191,8 @@ function rs_scr(){
 }
 
 function draw_set_pram(){
-  background(bg);
+  clear();
+  stroke(random(360), 70, 50, 0.4);
 
   x = y = 0.05;
   xe = x + 0.000001;
@@ -215,11 +216,7 @@ function draw_disp(){
   }
 }
 
-function draw_res(){
-  cal();
-  if (n > N) {
-    t = 2;
-  }
+function draw_res() {
   x = xnew;
   y = ynew;
 }
@@ -227,7 +224,7 @@ function draw_res(){
 function mouseMoved() {
   if (mouseX >= 0 && mouseY > 90) {
     if (allowHoverDraw) {
-      slider.value(10000); // too slow with more particles
+      slider.value(50000); // too slow with more particles
       N = slider.value();
       dots.style('color:darkgray');
       loop();
